@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=52b3b01e-c03a-4346-a239-977f6111e53f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elish AI Studio Pro — منصة الذكاء الاصطناعي الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07070f;--bg2:#0d0d1a;--bg3:#12121f;--bg4:#1a1a2e;--bg5:#1e1e35;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);--border3:rgba(255,255,255,0.2);
+  --t1:#f0f0ff;--t2:#9090b8;--t3:#505080;--t4:#3a3a60;
+  --gold:#c8a84b;--gold2:#e8c870;--gold3:#fff0b0;
+  --purple:#6b46c1;--purple2:#9f7aea;--purple3:#c4b5fd;
+  --teal:#0d9488;--teal2:#2dd4c0;--teal3:#99f6e4;
+  --rose:#e11d48;--rose2:#fb7185;
+  --glow-gold:0 0 40px rgba(200,168,75,0.3);
+  --sidebar:250px;
+  --r:12px;
+}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--bg);color:var(--t1);direction:rtl;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,textarea,select{font-family:inherit;outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{
+  width:var(--sidebar);background:var(--bg2);border-left:1px solid var(--border2);
+  display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;z-index:20;position:relative;
+}
+.sidebar::before{
+  content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(107,70,193,0.05) 0%,transparent 40%);pointer-events:none;
+}
+.logo-area{padding:20px 16px 16px;border-bottom:1px solid var(--border2)}
+.logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.logo-icon{
+  width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--purple2));
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;letter-spacing:-1px;
+  box-shadow:0 0 20px rgba(200,168,75,0.4);font-family:'Space Grotesk',sans-serif;
+}
+.logo-text{font-size:15px;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:10px;color:var(--t2);letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
+.nav-section{padding:8px 0;border-bottom:1px solid var(--border)}
+.nav-label{font-size:9.5px;color:var(--t3);padding:6px 16px 4px;letter-spacing:2px;text-transform:uppercase;opacity:.7}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 16px;
+  cursor:pointer;transition:all .2s;color:var(--t2);font-size:13.5px;
+  border-right:3px solid transparent;position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:var(--t1)}
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(107,70,193,0.2),transparent);
+  color:var(--purple3);border-right-color:var(--purple2);
+}
+.nav-item i{font-size:26px;width:30px;flex-shrink:0;opacity:.85;transition:all .2s;text-align:center}
+.nav-item:hover i{opacity:1;transform:scale(1.12)}
+.nav-item.active i{opacity:1;filter:drop-shadow(0 0 8px var(--purple2))}
+.nav-item span{font-size:13px;font-weight:500}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
+.user-pill{display:flex;align-items:center;gap:8px;padding:8px;background:var(--bg3);border-radius:10px;cursor:pointer;transition:all .2s;border:1px solid var(--border);}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--purple2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.user-name{font-size:12px;font-weight:600;color:var(--t1)}
+.user-plan{font-size:10px;color:var(--gold2)}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;background:var(--bg)}
+.topbar{height:56px;background:rgba(13,13,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;z-index:10;flex-shrink:0;}
+.topbar-title{font-size:15px;font-weight:600;color:var(--t1)}
+.topbar-sub{font-size:12px;color:var(--t3)}
+.topbar-right{margin-right:auto;display:flex;align-items:center;gap:10px}
+.topbar-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;color:var(--t2);font-size:12px;cursor:pointer;transition:all .2s;}
+.topbar-btn:hover{background:var(--bg5);color:var(--t1);border-color:var(--border3)}
+.content{flex:1;padding:28px;max-width:1200px;margin:0 auto;width:100%}
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:40px 20px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(107,70,193,0.2) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(13,148,136,0.15) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 10%,rgba(200,168,75,0.1) 0%,transparent 60%);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.3);border-radius:99px;padding:6px 18px;font-size:12px;color:var(--gold2);margin-bottom:28px;}
+.hero-title{font-size:clamp(42px,6vw,84px);font-weight:900;text-align:center;line-height:1;margin-bottom:24px;font-family:'Space Grotesk','Cairo',sans-serif;}
+.hero-title .line1{background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--purple));padding:14px 32px;border-radius:12px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;border:none;box-shadow:0 0 30px rgba(200,168,75,0.3);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid var(--border2);padding:14px 32px;border-radius:12px;font-size:15px;font-weight:600;color:var(--t1);cursor:pointer;}
+.card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:24px}
+.premium-card{background:linear-gradient(145deg,rgba(20,20,30,0.6),rgba(30,30,45,0.4));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05);position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);}
+.premium-card:hover{transform:translateY(-6px);box-shadow:0 15px 50px rgba(107,70,193,0.2),inset 0 1px 0 rgba(255,255,255,0.1);border-color:rgba(107,70,193,0.3);}
+.premium-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);}
+.card-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+label.form-label{display:block;font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:600;}
+.form-input,.form-textarea,.form-select{width:100%;background:rgba(0,0,0,0.2);backdrop-filter:blur(10px);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--t1);transition:all .3s;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--purple2);box-shadow:0 0 0 4px rgba(107,70,193,0.2);background:rgba(0,0,0,0.4)}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.7}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;border:none;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#a87b2a);color:#000;box-shadow:0 0 20px rgba(200,168,75,0.25);}
+.btn-gold:hover{box-shadow:0 0 30px rgba(200,168,75,0.5);transform:translateY(-2px)}
+.btn-purple{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 0 20px rgba(107,70,193,0.25)}
+.btn-purple:hover{box-shadow:0 0 30px rgba(107,70,193,0.5);transform:translateY(-2px)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#000;box-shadow:0 0 20px rgba(13,148,136,0.25)}
+.btn-teal:hover{box-shadow:0 0 30px rgba(13,148,136,0.5);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--t1)}
+.btn-outline:hover{background:rgba(255,255,255,0.05);border-color:var(--border3)}
+.btn-full{width:100%;}
+.btn-lg{padding:16px 32px;font-size:16px;}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.model-option{background:rgba(0,0,0,0.2);backdrop-filter:blur(10px);border:1px solid var(--border2);border-radius:12px;padding:14px;cursor:pointer;text-align:center;transition:all 0.3s;}
+.model-option:hover{border-color:var(--border3);background:rgba(255,255,255,0.05)}
+.model-option.selected{border-color:var(--purple2);background:rgba(107,70,193,0.15);box-shadow:0 0 20px rgba(107,70,193,0.1)}
+.style-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.style-tag{padding:8px 16px;background:rgba(0,0,0,0.2);backdrop-filter:blur(8px);border:1px solid var(--border2);border-radius:99px;font-size:13px;color:var(--t2);cursor:pointer;transition:all 0.3s}
+.style-tag:hover{background:rgba(255,255,255,0.05);color:var(--t1)}
+.style-tag.active{background:rgba(200,168,75,0.15);border-color:var(--gold2);color:var(--gold2);box-shadow:0 0 15px rgba(200,168,75,0.1)}
+.platform-btn-pro{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px;background:rgba(0,0,0,0.2);backdrop-filter:blur(12px);border:1px solid var(--border2);border-radius:16px;cursor:pointer;transition:all 0.3s ease;}
+.platform-btn-pro:hover{transform:translateY(-5px);border-color:var(--border3);background:rgba(255,255,255,0.05)}
+.platform-btn-pro.active[data-platform="tiktok"]{border-color:#00f2fe;box-shadow:0 10px 30px rgba(0,242,254,0.2);background:linear-gradient(180deg,rgba(0,242,254,0.1),transparent)}
+.platform-btn-pro.active[data-platform="youtube"]{border-color:#ff0000;box-shadow:0 10px 30px rgba(255,0,0,0.2);background:linear-gradient(180deg,rgba(255,0,0,0.1),transparent)}
+.platform-btn-pro.active[data-platform="instagram"]{border-color:#e1306c;box-shadow:0 10px 30px rgba(225,48,108,0.2);background:linear-gradient(180deg,rgba(225,48,108,0.1),transparent)}
+.platform-btn-pro.active[data-platform="facebook"]{border-color:#1877f2;box-shadow:0 10px 30px rgba(24,119,242,0.2);background:linear-gradient(180deg,rgba(24,119,242,0.1),transparent)}
+.toast{position:fixed;bottom:24px;left:24px;background:rgba(20,20,30,0.9);backdrop-filter:blur(16px);border:1px solid var(--border2);border-radius:12px;padding:16px 24px;font-size:14px;color:var(--t1);display:flex;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,0.6);transform:translateY(100px);opacity:0;transition:all .4s;z-index:1000;}
+.toast.show{transform:translateY(0);opacity:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Responsive Additions */
+@media(max-width:991px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;height:auto;flex-direction:row;overflow-x:auto;padding-bottom:0;border-left:none;border-bottom:1px solid var(--border2);z-index:30;}
+  .logo-area{display:none}
+  nav{display:flex;flex-wrap:nowrap;padding:10px}
+  .nav-section{display:flex;align-items:center;border:none;padding:0;margin-left:10px}
+  .nav-label{display:none}
+  .nav-item{padding:8px 12px;border:none;border-radius:8px;white-space:nowrap;height:100%}
+  .nav-item i{font-size:20px;width:auto}
+  .nav-item.active{background:rgba(107,70,193,0.2);border-bottom:2px solid var(--purple2)}
+  .sidebar-footer{display:none}
+  .content{padding:20px 16px;}
+  .hero-title{font-size:clamp(32px,8vw,50px)}
+  .form-row{grid-template-columns:1fr}
+  #page-ads .content > div{grid-template-columns:1fr !important}
+  #page-images > .content > div{grid-template-columns:1fr !important}
+  #page-voice > .content > div{grid-template-columns:1fr !important}
+  #page-dashboard > .content > div{grid-template-columns:1fr !important}
+  #page-social > .content > div{grid-template-columns:repeat(2,1fr) !important}
+  #page-about > .content > div{grid-template-columns:1fr !important}
+}
+
+/* ───────── v2 additions ───────── */
+.form-hint{font-size:11.5px;color:var(--t3);line-height:1.8;margin-top:8px}
+.form-hint.bad{color:#fda4af}
+.gen-spin{font-size:64px;animation:spin 1s linear infinite;margin-bottom:16px;display:block}
+.gen-loading{display:flex;flex-direction:column;align-items:center;padding:40px 16px;text-align:center}
+.gen-load-title{color:var(--t1);font-size:16px}
+.gen-load-sub{color:var(--t3);font-size:13px;margin-top:8px;max-width:340px;line-height:1.8}
+.gen-scene-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:120px;color:var(--t3);font-size:12px;text-align:center;padding:12px}
+.gen-error{background:rgba(225,29,72,0.07);border:1px solid rgba(225,29,72,0.35);border-radius:14px;padding:26px;text-align:center;animation:fadeUp .4s;width:100%}
+.gen-error-icon{font-size:44px;color:var(--rose2);margin-bottom:10px;line-height:1}
+.gen-error-title{font-size:17px;font-weight:700;color:var(--t1);margin-bottom:8px}
+.gen-error-body{font-size:13.5px;color:var(--t2);line-height:1.9;margin-bottom:12px}
+.gen-error-hint{display:flex;gap:8px;align-items:flex-start;text-align:right;background:rgba(255,255,255,0.04);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--t2);line-height:1.9;margin-bottom:18px}
+.gen-error-hint i{color:var(--gold2);font-size:18px;flex-shrink:0;margin-top:2px}
+.gen-error-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gen-warn{display:flex;gap:10px;align-items:flex-start;background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.35);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--gold3);line-height:1.8;margin-bottom:14px}
+.gen-warn i{font-size:18px;flex-shrink:0}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--purple));color:#fff}
+.modal-overlay{position:fixed;inset:0;background:rgba(3,3,10,0.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1200;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-card{width:100%;max-width:490px;background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,0.7);animation:fadeUp .25s}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.modal-title{font-size:17px;font-weight:700;color:var(--t1);display:flex;align-items:center;gap:8px}
+.modal-close{background:transparent;color:var(--t2);font-size:22px;padding:4px;border-radius:8px}
+.modal-close:hover{background:rgba(255,255,255,0.06);color:var(--t1)}
+.cfg-msg{font-size:12px;margin-top:10px;line-height:1.8;min-height:18px}
+.cfg-msg.good{color:var(--teal3)}
+.cfg-msg.bad{color:var(--rose2)}
+.cfg-state{font-size:10px;color:var(--t3);padding:4px 8px;border-radius:6px;background:var(--bg4);border:1px solid var(--border)}
+.cfg-state.on{color:var(--teal3);border-color:rgba(45,212,192,0.4);background:rgba(13,148,136,0.15)}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <i class="ti ti-check ti-success" id="toast-icon"></i>
+  <span id="toast-msg">تم بنجاح</span>
+</div>
+
+<!-- ═══ SETTINGS ═══ -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title"><i class="ti ti-key" style="color:var(--gold2);font-size:24px"></i> الإعدادات</div>
+      <button class="modal-close" onclick="closeSettings()"><i class="ti ti-x"></i></button>
+    </div>
+    <p style="font-size:12.5px;color:var(--t2);line-height:1.9;margin:10px 0 18px">توكن Pollinations اختياري. لو عندك حساب على pollinations.ai، الصق التوكن هنا لتحصل على استقرار أعلى وحدود أكبر. من غير توكن تعمل المنصة بالحد المجاني مع إعادة محاولة تلقائية.</p>
+    <label class="form-label">Pollinations API Token</label>
+    <input class="form-input" id="cfg-token" type="password" placeholder="pk_..." autocomplete="off" spellcheck="false" style="direction:ltr;text-align:left">
+    <div class="cfg-msg" id="cfg-msg"></div>
+    <div class="form-hint">التوكن يُخزَّن في localStorage على هذا المتصفح فقط، ويُرسل لخدمة Pollinations وحدها.</div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-primary" style="flex:1;padding:12px" onclick="saveSettings()"><i class="ti ti-check" style="font-size:20px"></i> حفظ</button>
+      <button class="btn btn-outline" style="padding:12px 18px" onclick="clearToken()">حذف</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <div class="logo-mark">
+        <div class="logo-icon">E∎</div>
+        <div>
+          <div class="logo-text">Elish AI Studio</div>
+          <div class="logo-sub">Pro Edition · v2</div>
+        </div>
+      </div>
+    </div>
+    <nav style="flex:1">
+      <div class="nav-section">
+        <div class="nav-label">الرئيسية</div>
+        <div class="nav-item active" onclick="showPage('home')"><i class="ti ti-home"></i><span>الرئيسية</span></div>
+        <div class="nav-item" onclick="showPage('dashboard')"><i class="ti ti-layout-dashboard"></i><span>لوحة التحكم</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">أدوات الإبداع</div>
+        <div class="nav-item" onclick="showPage('images')"><i class="ti ti-photo" style="font-size:28px"></i><span style="font-size:15px">مولد الصور</span></div>
+        <div class="nav-item" onclick="showPage('video')"><i class="ti ti-video" style="font-size:28px"></i><span style="font-size:15px">مولد الفيديو</span></div>
+        <div class="nav-item" onclick="showPage('voice')"><i class="ti ti-microphone" style="font-size:28px"></i><span style="font-size:15px">مولد الصوت</span></div>
+        <div class="nav-item" onclick="showPage('prompt')"><i class="ti ti-wand" style="font-size:28px"></i><span style="font-size:15px">مهندس البرومبت</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">التسويق الاحترافي</div>
+        <div class="nav-item" onclick="showPage('ads')"><i class="ti ti-speakerphone" style="font-size:28px"></i><span style="font-size:15px">الإعلانات الذكية</span></div>
+        <div class="nav-item" onclick="showPage('social')"><i class="ti ti-social" style="font-size:28px"></i><span style="font-size:15px">سوشيال ميديا برو</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">معلومات</div>
+        <div class="nav-item" onclick="showPage('about')"><i class="ti ti-info-circle" style="font-size:28px"></i><span style="font-size:15px">من نحن</span></div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="user-avatar" id="user-av">؟</div>
+        <div>
+          <div class="user-name">تسجيل الدخول</div>
+          <div class="user-plan">Free Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Elish AI Studio Pro</div>
+      </div>
+      <div class="topbar-right">
+        <span class="cfg-state" id="cfg-state">الحد المجاني</span>
+        <button class="topbar-btn" onclick="openSettings()"><i class="ti ti-key" style="font-size:16px"></i> الإعدادات</button>
+      </div>
+    </header>
+
+    <!-- ═══ HOME ═══ -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div style="position:relative;z-index:1;text-align:center;">
+          <h1 class="hero-title"><span class="line1">ELISH AI STUDIO</span></h1>
+          <p class="hero-sub" style="margin:0 auto 40px">أقوى منصة عربية لتوليد الصور، الفيديوهات، الإعلانات ومحتوى السوشيال ميديا بالذكاء الاصطناعي مجاناً.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" onclick="showPage('images')">ابدأ الإبداع مجاناً</button>
+            <button class="btn-secondary" onclick="showPage('ads')">الإعلانات الذكية</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ IMAGES ═══ -->
+    <div class="page" id="page-images">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,rgba(200,168,75,0.1),rgba(200,168,75,0.05));border:1px solid rgba(200,168,75,0.2);margin-bottom:16px;color:var(--gold2);"><i class="ti ti-photo" style="font-size:48px"></i></div>
+          <h2 class="tool-title" style="font-size:36px;margin-bottom:10px">AI <span style="background:linear-gradient(135deg,var(--gold2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Image Studio</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto;font-size:16px">أنشئ صوراً مذهلة بدقة عالية باستخدام Flux Pro، مع إعادة محاولة تلقائية لو كانت الخدمة مشغولة.</p>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-settings" style="font-size:28px;color:var(--gold2)"></i> تفاصيل الصورة</div>
+            
+            <textarea class="form-textarea" id="img-prompt" placeholder="صف الصورة التي تتخيلها بالتفصيل (بالعربية أو الإنجليزية)..." style="min-height:140px;padding:16px;font-size:15px;margin-top:20px;margin-bottom:16px"></textarea>
+            
+            <div class="form-row" style="margin-bottom: 16px;">
+              <div class="form-group">
+                <label class="form-label">أبعاد الصورة (نسبة العرض للارتفاع)</label>
+                <select class="form-select" id="img-ratio" style="padding:14px;font-size:14px">
+                  <option value="1024x1024" selected>مربع (1:1) - انستقرام</option>
+                  <option value="1024x576">أفقي (16:9) - يوتيوب</option>
+                  <option value="576x1024">طولي (9:16) - تيك توك</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">النموذج (AI Model)</label>
+                <select class="form-select" id="img-model" style="padding:14px;font-size:14px">
+                   <option value="flux" selected>Flux Pro (دقة فائقة)</option>
+                </select>
+                <div class="form-hint">النموذج المتاح مجانًا الآن. النموذج القديم (turbo / SDXL) أصبح مدفوعًا ويرفض الطلب دائمًا.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">الأسلوب البصري (Style)</label>
+              <div class="style-tags" id="img-style-tags">
+                <div class="style-tag active" onclick="togglePlatformTag(this)">واقعي جداً 📸</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">سينمائي 🎬</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">فانتازيا 🐉</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">أنيمي 🌸</div>
+              </div>
+            </div>
+
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--gold),var(--purple));color:#fff;font-size:16px;padding:16px;margin-top:10px;border-radius:12px;box-shadow:0 10px 25px rgba(200,168,75,0.3)" onclick="generateImage()">
+              <i class="ti ti-sparkles" style="font-size:24px"></i> توليد الصورة
+            </button>
+          </div>
+
+          <div class="premium-card" style="padding:0">
+            <div style="padding:28px 28px 20px;border-bottom:1px solid var(--border2)">
+              <div class="card-title" style="margin:0;font-size:18px"><i class="ti ti-photo" style="font-size:28px;color:var(--gold2)"></i> استوديو العرض</div>
+            </div>
+            <div id="img-output" style="padding:28px;min-height:400px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+               <div style="color:var(--t3);text-align:center;">
+                 <i class="ti ti-photo" style="font-size:64px;opacity:0.5;margin-bottom:16px;display:block"></i>
+                 <div style="font-size:14px">ستظهر الصورة المُولّدة هنا لتستطيع تحميلها بأعلى جودة.</div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VIDEO ═══ -->
+    <div class="page" id="page-video">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,rgba(107,70,193,0.1),rgba(107,70,193,0.05));border:1px solid rgba(107,70,193,0.2);margin-bottom:16px;color:var(--purple2);"><i class="ti ti-video" style="font-size:48px"></i></div>
+          <h2 class="tool-title" style="font-size:36px;margin-bottom:10px">AI <span style="background:linear-gradient(135deg,var(--purple2),var(--rose2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Video Studio</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto;font-size:16px">حوّل صورة الذكاء الاصطناعي إلى مقطع فيديو حقيقي بحركة كاميرا سينمائية، يُسجَّل داخل متصفحك ويُنزَّل كملف فيديو.</p>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-settings" style="font-size:28px;color:var(--purple2)"></i> إعدادات الفيديو</div>
+            
+            <textarea class="form-textarea" id="vid-prompt" placeholder="صف المشهد وحركة الكاميرا (مثال: تصوير مقرب لقطرات المطر على ورقة شجر، حركة كاميرا بطيئة)..." style="min-height:140px;padding:16px;font-size:15px;margin-top:20px;margin-bottom:16px"></textarea>
+            
+            <div class="form-row" style="margin-bottom: 16px;">
+              <div class="form-group">
+                <label class="form-label">حركة الكاميرا</label>
+                <select class="form-select" id="vid-motion" style="padding:14px;font-size:14px">
+                  <option value="zoom-in" selected>تقريب بطيء (Zoom In)</option>
+                  <option value="zoom-out">إبعاد (Zoom Out)</option>
+                  <option value="pan">حركة أفقية (Pan)</option>
+                  <option value="orbit">دوران خفيف (Orbit)</option>
+                  <option value="static">لقطة ثابتة (Static)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">مدة المقطع</label>
+                <select class="form-select" id="vid-duration" style="padding:14px;font-size:14px">
+                  <option value="4">4 ثوانٍ</option>
+                  <option value="6" selected>6 ثوانٍ</option>
+                  <option value="8">8 ثوانٍ</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-hint">الطريقة: صورة مولّدة بالذكاء الاصطناعي + حركة كاميرا، تُسجَّل بـ MediaRecorder وتُنزَّل كملف فيديو حقيقي (MP4 أو WebM حسب المتصفح). هذا ليس توليد فيديو بالذكاء الاصطناعي، بل مقطع حركة من صورة.</div>
+
+            <div class="form-group">
+              <label class="form-label">الأسلوب البصري (Style)</label>
+              <div class="style-tags" id="vid-style-tags">
+                <div class="style-tag active" onclick="togglePlatformTag(this)">سينمائي درامي 🎬</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">تصوير بطيء (Slow-mo) ⏱️</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">واقعي مبهر 🌟</div>
+              </div>
+            </div>
+
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--purple),var(--rose));color:#fff;font-size:16px;padding:16px;margin-top:10px;border-radius:12px;box-shadow:0 10px 25px rgba(107,70,193,0.3)" onclick="generateVideo()">
+              <i class="ti ti-player-play" style="font-size:24px"></i> توليد الفيديو
+            </button>
+          </div>
+
+          <div class="premium-card" style="padding:0">
+            <div style="padding:28px 28px 20px;border-bottom:1px solid var(--border2)">
+              <div class="card-title" style="margin:0;font-size:18px"><i class="ti ti-video" style="font-size:28px;color:var(--purple2)"></i> مشغل الفيديو</div>
+            </div>
+            <div id="vid-output" style="padding:28px;min-height:400px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+               <div style="color:var(--t3);text-align:center;">
+                 <i class="ti ti-video" style="font-size:64px;opacity:0.5;margin-bottom:16px;display:block"></i>
+                 <div style="font-size:14px">اكتب وصف المشهد واضغط توليد لبناء الفيديو وتنزيله.</div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="page" id="page-dashboard">
+      <div class="content">
+        <div class="tool-header" style="margin-bottom:30px">
+          <h2 class="tool-title" style="font-size:32px;display:flex;align-items:center;gap:12px"><i class="ti ti-layout-dashboard" style="font-size:40px;color:var(--teal2)"></i> لوحة التحكم</h2>
+          <p class="tool-desc">نظرة عامة على نشاطك ومشاريعك الإبداعية.</p>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:30px">
+          <div class="premium-card" style="padding:24px;display:flex;align-items:center;gap:20px">
+            <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(200,168,75,0.2),rgba(200,168,75,0.05));color:var(--gold2);display:flex;align-items:center;justify-content:center"><i class="ti ti-photo" style="font-size:32px"></i></div>
+            <div>
+              <div style="font-size:28px;font-weight:800;color:var(--t1);font-family:'Space Grotesk',sans-serif">342</div>
+              <div style="font-size:13px;color:var(--t2)">صورة مولّدة</div>
+            </div>
+          </div>
+          <div class="premium-card" style="padding:24px;display:flex;align-items:center;gap:20px">
+            <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(107,70,193,0.2),rgba(107,70,193,0.05));color:var(--purple2);display:flex;align-items:center;justify-content:center"><i class="ti ti-video" style="font-size:32px"></i></div>
+            <div>
+              <div style="font-size:28px;font-weight:800;color:var(--t1);font-family:'Space Grotesk',sans-serif">45</div>
+              <div style="font-size:13px;color:var(--t2)">فيديو منشأ</div>
+            </div>
+          </div>
+          <div class="premium-card" style="padding:24px;display:flex;align-items:center;gap:20px">
+            <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(13,148,136,0.2),rgba(13,148,136,0.05));color:var(--teal2);display:flex;align-items:center;justify-content:center"><i class="ti ti-microphone" style="font-size:32px"></i></div>
+            <div>
+              <div style="font-size:28px;font-weight:800;color:var(--t1);font-family:'Space Grotesk',sans-serif">128</div>
+              <div style="font-size:13px;color:var(--t2)">تعليق صوتي</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="premium-card">
+          <div class="card-title" style="font-size:18px"><i class="ti ti-history" style="font-size:24px;color:var(--purple2)"></i> آخر الأنشطة</div>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--bg4);padding:16px 20px;border-radius:10px;display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:12px">
+                <i class="ti ti-photo" style="font-size:24px;color:var(--gold2)"></i>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--t1)">توليد صورة واقعية</div>
+                  <div style="font-size:12px;color:var(--t3)">Flux Pro • 1024x1024</div>
+                </div>
+              </div>
+              <span style="font-size:12px;color:var(--teal2);background:rgba(13,148,136,0.1);padding:4px 10px;border-radius:6px">مكتمل</span>
+            </div>
+            <div style="background:var(--bg4);padding:16px 20px;border-radius:10px;display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:12px">
+                <i class="ti ti-speakerphone" style="font-size:24px;color:var(--rose2)"></i>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--t1)">إعلان تجاري - عطر فاخر</div>
+                  <div style="font-size:12px;color:var(--t3)">أدوات التسويق الاحترافية</div>
+                </div>
+              </div>
+              <span style="font-size:12px;color:var(--teal2);background:rgba(13,148,136,0.1);padding:4px 10px;border-radius:6px">مكتمل</span>
+            </div>
+            <div style="background:var(--bg4);padding:16px 20px;border-radius:10px;display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:12px">
+                <i class="ti ti-wand" style="font-size:24px;color:var(--purple3)"></i>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--t1)">هندسة برومبت سينمائي</div>
+                  <div style="font-size:12px;color:var(--t3)">مهندس البرومبت الذكي</div>
+                </div>
+              </div>
+              <span style="font-size:12px;color:var(--teal2);background:rgba(13,148,136,0.1);padding:4px 10px;border-radius:6px">مكتمل</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VOICE ═══ -->
+    <div class="page" id="page-voice">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,rgba(13,148,136,0.1),rgba(13,148,136,0.05));border:1px solid rgba(13,148,136,0.2);margin-bottom:16px;color:var(--teal2);"><i class="ti ti-microphone" style="font-size:48px"></i></div>
+          <h2 class="tool-title" style="font-size:36px;margin-bottom:10px">AI <span style="background:linear-gradient(135deg,var(--teal2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Voice Studio</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto;font-size:16px">تعليق صوتي فوري بأصوات القراءة العربية المثبّتة على جهازك، مع تحكم في السرعة.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-text-size" style="font-size:28px;color:var(--teal2)"></i> النص والإعدادات</div>
+            <textarea class="form-textarea" id="voice-text" placeholder="اكتب النص الذي ترغب بتحويله إلى تعليق صوتي هنا..." style="min-height:180px;margin-bottom:16px;font-size:15px;padding:16px"></textarea>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">الصوت</label>
+                <select class="form-select" id="voice-voice" style="padding:14px;font-size:14px">
+                  <option value="">جاري تحميل الأصوات...</option>
+                </select>
+                <div class="form-hint" id="voice-hint"></div>
+                <button class="btn btn-outline" style="margin-top:8px;padding:6px 12px;font-size:11.5px;font-weight:500" onclick="loadVoices(); showToast('تم تحديث قائمة الأصوات', 'info')"><i class="ti ti-refresh" style="font-size:14px"></i> تحديث الأصوات</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">سرعة القراءة</label>
+                <select class="form-select" id="voice-speed" style="padding:14px;font-size:14px">
+                  <option value="0.75">بطيء جداً</option>
+                  <option value="1" selected>طبيعي</option>
+                  <option value="1.25">سريع</option>
+                  <option value="1.5">سريع جداً</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--teal),var(--teal2));color:#000;font-size:16px;padding:16px;border-radius:12px;box-shadow:0 10px 25px rgba(13,148,136,0.3)" onclick="generateVoice()">
+              <i class="ti ti-player-play" style="font-size:24px"></i> توليد التعليق الصوتي
+            </button>
+          </div>
+          <div class="premium-card" style="padding:0">
+            <div style="padding:28px 28px 20px;border-bottom:1px solid var(--border2)">
+              <div class="card-title" style="margin:0;font-size:18px"><i class="ti ti-speakerphone" style="font-size:28px;color:var(--teal2)"></i> الاستوديو الصوتي</div>
+            </div>
+            <div id="voice-output" style="padding:28px;min-height:280px">
+              <div style="color:var(--t3);text-align:center;padding-top:40px">
+                <i class="ti ti-microphone" style="font-size:64px;opacity:0.5;margin-bottom:16px"></i>
+                <div style="font-size:14px">أدخل النص واضغط توليد للاستماع للنتيجة بصوت جهازك.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROMPT ENGINEER ═══ -->
+    <div class="page" id="page-prompt">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,rgba(200,168,75,0.1),rgba(200,168,75,0.05));border:1px solid rgba(200,168,75,0.2);margin-bottom:16px;color:var(--gold2);"><i class="ti ti-wand" style="font-size:48px"></i></div>
+          <h2 class="tool-title" style="font-size:36px;margin-bottom:10px">Prompt <span style="background:linear-gradient(135deg,var(--gold2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Engineer</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto;font-size:16px">صمم برومبتات احترافية لبرامج الذكاء الاصطناعي (Midjourney, DALL-E, Flux) بسهولة.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-pencil" style="font-size:28px;color:var(--gold2)"></i> فكرة التصميم</div>
+            <textarea class="form-textarea" id="prompt-idea" placeholder="صف الصورة التي تتخيلها باللغة العربية. مثال: حصان أسود يركض في الصحراء وسط عاصفة رملية وقت الغروب..." style="min-height:140px;padding:16px;font-size:15px;margin-top:20px"></textarea>
+            <div class="form-group" style="margin-top:16px">
+              <label class="form-label">أسلوب الفن (Art Style)</label>
+              <div class="style-tags">
+                <div class="style-tag active" onclick="togglePlatformTag(this)">Cinematic 🎬</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">Photorealistic 📸</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">Cyberpunk 🕶️</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">Anime 🌸</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">3D Render 🧊</div>
+              </div>
+            </div>
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--gold),var(--purple));color:#fff;font-size:16px;padding:16px;border-radius:12px;box-shadow:0 10px 25px rgba(200,168,75,0.3);margin-top:10px" onclick="generatePromptCode()">
+              <i class="ti ti-sparkles" style="font-size:24px"></i> هندسة البرومبت
+            </button>
+          </div>
+          <div class="premium-card" style="padding:0">
+            <div style="padding:28px 28px 20px;border-bottom:1px solid var(--border2)">
+              <div class="card-title" style="margin:0;font-size:18px"><i class="ti ti-code" style="font-size:28px;color:var(--purple2)"></i> البرومبت الجاهز</div>
+            </div>
+            <div id="prompt-output" style="padding:28px;min-height:280px">
+              <div style="color:var(--t3);text-align:center;padding-top:40px">
+                <i class="ti ti-wand" style="font-size:64px;opacity:0.5;margin-bottom:16px"></i>
+                <div style="font-size:14px">اكتب فكرتك وسيقوم الذكاء الاصطناعي بصياغتها كبرومبت احترافي بالإنجليزية.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ABOUT ═══ -->
+    <div class="page" id="page-about">
+      <div class="content" style="max-width:900px">
+        <div class="premium-card" style="text-align:center;padding:60px 40px">
+          <div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--purple));margin:0 auto 24px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-family:'Space Grotesk',sans-serif;font-weight:900;box-shadow:0 20px 50px rgba(107,70,193,0.4)">ME</div>
+          <h2 style="font-size:36px;font-weight:800;color:var(--t1);margin-bottom:8px">محمد عليش</h2>
+          <p style="font-size:18px;color:var(--gold2);margin-bottom:24px">مطور برمجيات ومهندس ذكاء اصطناعي</p>
+          <p style="font-size:16px;color:var(--t2);line-height:2;max-width:700px;margin:0 auto 40px">
+            أسعى لتمكين المبدعين وصناع المحتوى العرب من خلال توفير منصة ذكاء اصطناعي قوية، احترافية، وسهلة الاستخدام.
+            Elish AI Studio Pro صُمم ليكون الملاذ الأول لمن يبحث عن الإلهام والتنفيذ المتقن بضغطة زر.
+          </p>
+          <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+            <a href="https://wa.me/201000304123" target="_blank" class="btn" style="background:#25d366;color:#fff;padding:14px 28px;font-size:16px;border-radius:12px;box-shadow:0 10px 25px rgba(37,211,102,0.3)">
+              <i class="ti ti-brand-whatsapp" style="font-size:28px"></i> تواصل عبر واتساب
+            </a>
+            <a href="mailto:mohamedelish787@gmail.com" class="btn" style="background:var(--bg4);border:1px solid var(--border2);color:var(--t1);padding:14px 28px;font-size:16px;border-radius:12px">
+              <i class="ti ti-mail" style="font-size:28px"></i> البريد الإلكتروني
+            </a>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;margin-top:30px">
+          <div class="premium-card" style="text-align:center;padding:30px">
+            <i class="ti ti-code" style="font-size:56px;color:var(--teal2);margin-bottom:16px"></i>
+            <h3 style="font-size:18px;color:var(--t1);margin-bottom:8px">برمجة متكاملة</h3>
+            <p style="font-size:14px;color:var(--t2)">حلول تكنولوجية حديثة تلبي كافة الاحتياجات.</p>
+          </div>
+          <div class="premium-card" style="text-align:center;padding:30px">
+            <i class="ti ti-sparkles" style="font-size:56px;color:var(--gold2);margin-bottom:16px"></i>
+            <h3 style="font-size:18px;color:var(--t1);margin-bottom:8px">نماذج AI ذكية</h3>
+            <p style="font-size:14px;color:var(--t2)">دمج أحدث خوارزميات التوليد الصوتي والبصري.</p>
+          </div>
+          <div class="premium-card" style="text-align:center;padding:30px">
+            <i class="ti ti-palette" style="font-size:56px;color:var(--purple2);margin-bottom:16px"></i>
+            <h3 style="font-size:18px;color:var(--t1);margin-bottom:8px">تصميم احترافي</h3>
+            <p style="font-size:14px;color:var(--t2)">واجهات مستخدم تركز على راحة المبدع.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADS ═══ -->
+    <div class="page" id="page-ads">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(225,29,72,0.1),rgba(225,29,72,0.05));border:1px solid rgba(225,29,72,0.2);margin-bottom:16px;color:var(--rose2);"><i class="ti ti-speakerphone" style="font-size:32px"></i></div>
+          <h2 class="tool-title" style="font-size:32px;margin-bottom:10px">AI <span style="background:linear-gradient(135deg,var(--rose2),var(--purple3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Ads Generator</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto">منصة متكاملة لبناء حملاتك الإعلانية باحترافية: كتابة سكربتات تسويقية، هوكات، أفكار صور وفيديو عالية الجودة لزيادة المبيعات بسرعة.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:start">
+          <!-- الإعدادات -->
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-settings" style="font-size:24px;color:var(--rose2)"></i> تفاصيل الحملة الإعلانية</div>
+            
+            <div class="form-group" style="margin-top:20px">
+              <label class="form-label">المنتج أو الخدمة المستهدفة</label>
+              <input class="form-input" id="ad-product" placeholder="مثال: عطر ليلي فاخر للرجال" style="padding:14px;font-size:14px">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">شريحة الجمهور</label>
+              <input class="form-input" id="ad-audience" placeholder="مثال: رجال أعمال 25-45 يهتمون بالأناقة" style="padding:14px;font-size:14px">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">المنصة المستهدفة</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="platform-btn-pro active" data-platform="tiktok" onclick="selectProPlatform(this)">
+                  <i class="ti ti-brand-tiktok platform-icon" style="color:#00f2fe"></i>
+                  <span class="platform-name">TikTok Ads</span>
+                </div>
+                <div class="platform-btn-pro" data-platform="instagram" onclick="selectProPlatform(this)">
+                  <i class="ti ti-brand-instagram platform-icon" style="color:#e1306c"></i>
+                  <span class="platform-name">Instagram & FB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">النمط البصري (Visual Style)</label>
+              <select class="form-select" id="ad-visual-style" style="padding:14px;font-size:14px">
+                <option value="Luxury Ad" selected>✨ إعلان فاخر (Luxury)</option>
+                <option value="Cinematic Ad">🎬 إعلان سينمائي درامي</option>
+                <option value="Viral TikTok">⚡ مناسب للانتشار السريع (Viral)</option>
+                <option value="Corporate">🏢 مؤسسي واحترافي</option>
+              </select>
+            </div>
+
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;font-size:16px;padding:16px;margin-top:10px;border-radius:12px;box-shadow:0 10px 25px rgba(225,29,72,0.3)" onclick="generatePremiumAd()">
+              <i class="ti ti-wand" style="font-size:22px"></i> بناء الحملة الإعلانية
+            </button>
+          </div>
+
+          <!-- النتائج -->
+          <div id="ad-results" style="min-height:500px">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:rgba(255,255,255,0.02);border:1px dashed var(--border3);border-radius:16px;padding:40px;text-align:center">
+              <i class="ti ti-layout-board-split" style="font-size:64px;color:var(--t3);margin-bottom:20px"></i>
+              <h3 style="font-size:20px;color:var(--t1);margin-bottom:10px">الاستوديو جاهز</h3>
+              <p style="color:var(--t2);font-size:14px;max-width:300px;line-height:1.7">أدخل بيانات منتجك والجمهور المستهدف لإنشاء لوحة التحكم الإعلانية (Storyboard, Script).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SOCIAL ═══ -->
+    <div class="page" id="page-social">
+      <div class="content">
+        <div class="tool-header" style="text-align:center;margin-bottom:40px">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(107,70,193,0.1),rgba(107,70,193,0.05));border:1px solid rgba(107,70,193,0.2);margin-bottom:16px;color:var(--purple3);"><i class="ti ti-social" style="font-size:32px"></i></div>
+          <h2 class="tool-title" style="font-size:32px">Social Media <span style="background:linear-gradient(135deg,var(--purple2),var(--teal2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Studio</span></h2>
+          <p class="tool-desc" style="max-width:600px;margin:0 auto">ولد محتوى إبداعي لمنصات التواصل الاجتماعي يركز على التفاعل والمشاركة. اختر المنصة واحصل على التسميات التوضيحية (Captions) والهاشتاقات في ثوانٍ.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px">
+          <div class="platform-btn-pro active" data-platform="tiktok" onclick="selectProPlatform(this)">
+            <i class="ti ti-brand-tiktok platform-icon" style="color:#00f2fe"></i>
+            <span class="platform-name">TikTok</span>
+          </div>
+          <div class="platform-btn-pro" data-platform="youtube" onclick="selectProPlatform(this)">
+            <i class="ti ti-brand-youtube platform-icon" style="color:#ff0000"></i>
+            <span class="platform-name">YouTube Shorts</span>
+          </div>
+          <div class="platform-btn-pro" data-platform="instagram" onclick="selectProPlatform(this)">
+            <i class="ti ti-brand-instagram platform-icon" style="color:#e1306c"></i>
+            <span class="platform-name">Insta Reels</span>
+          </div>
+          <div class="platform-btn-pro" data-platform="facebook" onclick="selectProPlatform(this)">
+            <i class="ti ti-brand-facebook platform-icon" style="color:#1877f2"></i>
+            <span class="platform-name">Facebook Posts</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+          <div class="premium-card">
+            <div class="card-title" style="font-size:18px"><i class="ti ti-pencil" style="font-size:24px;color:var(--purple2)"></i> المحتوى المستهدف</div>
+            <div class="form-group" style="margin-top:20px">
+              <label class="form-label">موضوع الفكرة أو المنشور</label>
+              <textarea class="form-textarea" id="social-topic" placeholder="مثال: أفضل 3 طرق لزيادة التركيز أثناء العمل المستقل..." style="min-height:140px;padding:16px;font-size:14px"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">أسلوب الكتابة</label>
+              <div class="style-tags">
+                <div class="style-tag active" onclick="togglePlatformTag(this)">تعليمي مفيد</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">إلهامي تحفيزي</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">فني وإبداعي</div>
+                <div class="style-tag" onclick="togglePlatformTag(this)">طريف ومرح</div>
+              </div>
+            </div>
+            <button class="btn btn-full" style="background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff;font-size:16px;padding:16px;border-radius:12px;box-shadow:0 10px 25px rgba(107,70,193,0.3)" onclick="generateSocialContent()">
+              <i class="ti ti-sparkles" style="font-size:22px"></i> ابتكر المحتوى النشر
+            </button>
+          </div>
+
+          <div class="premium-card" style="padding:0">
+            <div style="padding:28px 28px 20px;border-bottom:1px solid var(--border2)">
+              <div class="card-title" style="margin:0;font-size:18px"><i class="ti ti-file-text" style="font-size:24px;color:var(--teal2)"></i> النتيجة الإبداعية</div>
+            </div>
+            <div id="social-output" style="padding:28px;min-height:280px">
+              <div style="color:var(--t3);text-align:center;padding-top:40px">
+                <i class="ti ti-click" style="font-size:48px;opacity:0.5;margin-bottom:16px"></i>
+                <div style="font-size:14px">اختر المنصة واكتب موضوعك ثم اضغط ابتكار.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* =========================================================================
+   Elish AI Studio Pro — v2
+   إصلاح الاعتمادية: إعادة محاولة ذكية (402/429 + Retry-After)، رسائل خطأ
+   عربية بدل اللودر اللانهائي، صوت المتصفح، فيديو حقيقي، توكن اختياري.
+   ========================================================================= */
+
+/* ───────────── إعدادات المستخدم (توكن Pollinations) ───────────── */
+var CFG_KEY = 'elish_ai_studio_cfg_v2';
+var cfg = {};
+try { cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch (e) { cfg = {}; }
+
+function saveCfg() {
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  renderCfgState();
+}
+function getToken() { return String(cfg.token || '').trim(); }
+function tokenParams() {
+  var p = '&referrer=elish-ai-studio';
+  var t = getToken();
+  if (t) p += '&token=' + encodeURIComponent(t);
+  return p;
+}
+function renderCfgState() {
+  var el = document.getElementById('cfg-state');
+  if (!el) return;
+  if (getToken()) { el.textContent = 'توكن مُفعّل'; el.classList.add('on'); }
+  else { el.textContent = 'الحد المجاني'; el.classList.remove('on'); }
+}
+function openSettings() {
+  var m = document.getElementById('settings-modal');
+  if (!m) return;
+  document.getElementById('cfg-token').value = getToken();
+  var msg = document.getElementById('cfg-msg');
+  msg.textContent = ''; msg.className = 'cfg-msg';
+  m.classList.add('open');
+}
+function closeSettings() {
+  var m = document.getElementById('settings-modal');
+  if (m) m.classList.remove('open');
+}
+function saveSettings() {
+  var v = document.getElementById('cfg-token').value.trim();
+  var msg = document.getElementById('cfg-msg');
+  if (v && v.length < 10) {
+    msg.textContent = 'التوكن قصير جدًا. انسخه كاملًا من حسابك في Pollinations والصقه هنا.';
+    msg.className = 'cfg-msg bad';
+    return;
+  }
+  cfg.token = v;
+  saveCfg();
+  msg.textContent = v ? 'تم الحفظ في هذا المتصفح فقط. سيُرسل مع كل طلب.' : 'تم الحذف. ستعمل المنصة بالحد المجاني.';
+  msg.className = 'cfg-msg good';
+}
+function clearToken() {
+  cfg.token = '';
+  saveCfg();
+  document.getElementById('cfg-token').value = '';
+  var msg = document.getElementById('cfg-msg');
+  msg.textContent = 'تم حذف التوكن.';
+  msg.className = 'cfg-msg good';
+}
+
+/* ───────────── أدوات مساعدة ───────────── */
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function GenError(kind, message, status, retryAfterMs, detail) {
+  this.name = 'GenError';
+  this.kind = kind;
+  this.message = message || '';
+  this.status = status || 0;
+  this.retryAfterMs = retryAfterMs || 0;
+  this.detail = detail || '';
+  this.attempts = 0;
+}
+GenError.prototype = Object.create(Error.prototype);
+GenError.prototype.constructor = GenError;
+
+function parseRetryAfter(h) {
+  if (!h) return 0;
+  var n = parseFloat(h);
+  if (!isNaN(n)) return Math.max(0, n * 1000);
+  var d = Date.parse(h);
+  if (!isNaN(d)) return Math.max(0, d - Date.now());
+  return 0;
+}
+
+function statusError(res) {
+  var ra = parseRetryAfter(res.headers.get('retry-after'));
+  var pay = res.headers.get('payment-required') || '';
+  var st = res.status;
+  if (st === 402) return new GenError('quota', 'الخدمة رفضت الطلب (402)', st, ra, pay);
+  if (st === 429) return new GenError('busy', 'طلبات كثيرة الآن (429)', st, ra, pay);
+  if (st === 401 || st === 403) return new GenError('auth', 'رفض المصادقة (' + st + ')', st, ra, pay);
+  if (st >= 500) return new GenError('server', 'عطل في الخادم (' + st + ')', st, ra, pay);
+  return new GenError('http', 'خطأ HTTP ' + st, st, ra, pay);
+}
+
+/* fetch مع مهلة، وقراءة الرد داخل نفس المهلة */
+async function fetchTimed(url, timeoutMs, read) {
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+  try {
+    var res;
+    try {
+      res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    } catch (e) {
+      if (ctrl.signal.aborted) throw new GenError('timeout', 'انتهت مهلة الانتظار');
+      throw new GenError('network', 'تعذّر الاتصال بالخدمة');
+    }
+    if (!res.ok) throw statusError(res);
+    try {
+      return await read(res);
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new GenError('timeout', 'انتهت مهلة الانتظار');
+      throw e;
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* حلقة إعادة المحاولة: backoff أسّي + احترام Retry-After + سقف للمحاولات */
+async function runWithRetry(task, opts) {
+  opts = opts || {};
+  var tries = opts.tries || 3;
+  var base = opts.baseDelay || 1500;
+  var lastErr = null;
+  for (var attempt = 1; attempt <= tries; attempt++) {
+    if (opts.onAttempt) opts.onAttempt(attempt, tries);
+    try {
+      return await task(attempt);
+    } catch (err) {
+      lastErr = err || new GenError('unknown', 'خطأ غير معروف');
+      if (lastErr.kind === 'fatal') { lastErr.attempts = attempt; throw lastErr; }
+      if (attempt === tries) break;
+      var wait = base * Math.pow(2, attempt - 1) + Math.random() * 500;
+      if (lastErr.retryAfterMs) wait = Math.max(wait, Math.min(lastErr.retryAfterMs, 12000));
+      wait = Math.min(wait, 15000);
+      if (opts.onRetry) opts.onRetry(attempt, wait, lastErr);
+      await sleep(wait);
+    }
+  }
+  lastErr.attempts = tries;
+  throw lastErr;
+}
+
+/* ───────────── واجهة الحالة والأخطاء ───────────── */
+function loadingHTML(title, sub, color) {
+  return '<div class="gen-loading">'
+    + '<i class="ti ti-loader gen-spin" style="color:' + (color || 'var(--gold2)') + '"></i>'
+    + '<div class="gen-load-title">' + esc(title) + '</div>'
+    + (sub ? '<div class="gen-load-sub">' + esc(sub) + '</div>' : '<div class="gen-load-sub"></div>')
+    + '</div>';
+}
+function setLoading(el, title, sub) {
+  if (!el) return;
+  var t = el.querySelector('.gen-load-title');
+  if (t) t.textContent = title;
+  var s = el.querySelector('.gen-load-sub');
+  if (s && sub !== undefined) s.textContent = sub;
+}
+
+function friendlyError(err, what) {
+  var kind = err && err.kind;
+  var title = what === 'video' ? 'تعذّر بناء الفيديو'
+    : what === 'text' ? 'تعذّر التوليد'
+    : what === 'audio' ? 'تعذّر تشغيل الصوت'
+    : 'تعذّر توليد الصورة';
+  var body = '', hint = '';
+  if (kind === 'quota') {
+    body = 'خدمة التوليد المجانية رفضت الطلب الآن (402). الخدمة مشغولة، أو النموذج يحتاج توكن.';
+    hint = 'أعد المحاولة بعد دقيقة، أو أضف توكن Pollinations من الإعدادات لاستخدام أكثر استقرارًا.';
+  } else if (kind === 'busy') {
+    body = 'عدد الطلبات كبير في هذه اللحظة (429) والخدمة تطلب الانتظار.';
+    hint = 'انتظر من 30 إلى 60 ثانية ثم أعد المحاولة.';
+  } else if (kind === 'auth') {
+    body = 'الخدمة رفضت التوكن المحفوظ.';
+    hint = 'افتح الإعدادات وتأكد من صحة التوكن، أو احذفه للعودة للحد المجاني.';
+  } else if (kind === 'timeout') {
+    body = 'استغرق الطلب وقتًا أطول من المتوقع وتم إيقافه.';
+    hint = 'أعد المحاولة، أو جرّب وصفًا أقصر.';
+  } else if (kind === 'network') {
+    body = 'تعذّر الوصول إلى خدمة التوليد. تأكد من اتصال الإنترنت.';
+    hint = 'لو الإنترنت يعمل فقد يكون الموقع محجوبًا على الشبكة الحالية. جرّب شبكة أخرى.';
+  } else if (kind === 'badcontent') {
+    body = 'أعادت الخدمة ردًا غير صالح (ليست صورة).';
+    hint = 'أعد المحاولة، غالبًا ينجح الطلب التالي.';
+  } else if (kind === 'server') {
+    body = 'خدمة التوليد تواجه عطلًا مؤقتًا من جهتها.';
+    hint = 'أعد المحاولة بعد قليل.';
+  } else {
+    body = (err && err.message) ? err.message : 'حدث خطأ غير متوقع.';
+    hint = 'أعد المحاولة، ولو تكرر الخطأ أضف توكن من الإعدادات.';
+  }
+  if (err && err.attempts > 1) body += ' (أُعيدت المحاولة ' + err.attempts + ' مرات تلقائيًا)';
+  return { title: title, body: body, hint: hint };
+}
+
+var _retryFns = {};
+function showGenError(container, err, what, retryFn) {
+  if (!container) return;
+  var info = friendlyError(err, what);
+  var id = 'r' + Math.random().toString(36).slice(2, 9);
+  _retryFns[id] = retryFn;
+  container.innerHTML = '<div class="gen-error">'
+    + '<div class="gen-error-icon"><i class="ti ti-alert-triangle"></i></div>'
+    + '<div class="gen-error-title">' + esc(info.title) + '</div>'
+    + '<div class="gen-error-body">' + esc(info.body) + '</div>'
+    + '<div class="gen-error-hint"><i class="ti ti-bulb"></i><span>' + esc(info.hint) + '</span></div>'
+    + '<div class="gen-error-actions">'
+    + (typeof retryFn === 'function' ? '<button class="btn btn-primary" onclick="retryGen(\'' + id + '\')"><i class="ti ti-refresh" style="font-size:20px"></i> إعادة المحاولة</button>' : '')
+    + '<button class="btn btn-outline" onclick="openSettings()"><i class="ti ti-key" style="font-size:20px"></i> الإعدادات</button>'
+    + '</div></div>';
+  showToast(info.title, 'error');
+}
+function retryGen(id) {
+  var f = _retryFns[id];
+  if (typeof f === 'function') f();
+}
+
+/* ───────────── طلبات التوليد ───────────── */
+function imageUrl(prompt, o) {
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt)
+    + '?width=' + o.width + '&height=' + o.height
+    + '&seed=' + o.seed
+    + '&model=' + (o.model || 'flux')
+    + '&nologo=' + (o.nologo ? 'true' : 'false')
+    + tokenParams();
+}
+
+async function requestImage(prompt, o, hooks) {
+  hooks = hooks || {};
+  var baseSeed = Math.floor(Math.random() * 900000) + 1000;
+  return runWithRetry(function (attempt) {
+    var seed = baseSeed + attempt * 9176;
+    var url = imageUrl(prompt, {
+      width: o.width, height: o.height, seed: seed,
+      model: o.model || 'flux',
+      nologo: attempt === 1
+    });
+    return fetchTimed(url, o.timeoutMs || 90000, async function (res) {
+      var ct = (res.headers.get('content-type') || '').toLowerCase();
+      var blob = await res.blob();
+      if (ct.indexOf('image/') !== 0 || blob.size < 1200) {
+        throw new GenError('badcontent', 'رد غير صالح من خدمة الصور', res.status);
+      }
+      return { blob: blob, seed: seed, url: url };
+    });
+  }, {
+    tries: o.tries || 3,
+    baseDelay: o.baseDelay || 1800,
+    onAttempt: hooks.onAttempt,
+    onRetry: hooks.onRetry
+  });
+}
+
+async function requestText(prompt, system, hooks) {
+  hooks = hooks || {};
+  return runWithRetry(function () {
+    var url = 'https://text.pollinations.ai/prompt/' + encodeURIComponent(prompt)
+      + '?model=openai'
+      + (system ? '&system=' + encodeURIComponent(system) : '')
+      + tokenParams();
+    return fetchTimed(url, 70000, async function (res) {
+      var txt = (await res.text()).trim();
+      if (!txt || txt.length < 2) throw new GenError('badcontent', 'رد فارغ من خدمة النص', res.status);
+      if (/^\s*[\{\[]/.test(txt) && /"(error|status)"\s*:/i.test(txt)) {
+        throw new GenError('busy', 'الخدمة أعادت خطأ', 429);
+      }
+      return txt;
+    });
+  }, {
+    tries: hooks.tries || 4,
+    baseDelay: hooks.baseDelay || 1200,
+    onAttempt: hooks.onAttempt,
+    onRetry: hooks.onRetry
+  });
+}
+
+/* ───────────── تحميل الملفات ───────────── */
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 4000);
+  showToast('بدأ التحميل: ' + filename, 'success');
+}
+function extFromMime(mime) {
+  mime = String(mime || '').toLowerCase();
+  if (mime.indexOf('png') >= 0) return 'png';
+  if (mime.indexOf('webp') >= 0) return 'webp';
+  if (mime.indexOf('mp4') >= 0) return 'mp4';
+  if (mime.indexOf('webm') >= 0) return 'webm';
+  return 'jpg';
+}
+function stamp() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+}
+
+
+/* ───────────── التنقل والواجهة ───────────── */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+  var page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  var nav = document.querySelector('.nav-item[onclick="showPage(\'' + id + '\')"]');
+  if (nav) nav.classList.add('active');
+  if (id === 'voice') { loadVoices(); updateVoiceHint(); }
+  var main = document.querySelector('.main');
+  if (main) main.scrollTop = 0;
+}
+
+function showToast(msg, type) {
+  type = type || 'success';
+  var toast = document.getElementById('toast');
+  if (!toast) return;
+  var icon = type === 'success' ? 'ti-check' : type === 'info' ? 'ti-info-circle' : 'ti-alert-triangle';
+  var bg = type === 'success' ? 'rgba(13,148,136,0.95)'
+    : type === 'info' ? 'rgba(107,70,193,0.95)'
+    : 'rgba(225,29,72,0.95)';
+  toast.innerHTML = '<i class="ti ' + icon + '"></i><span>' + esc(msg) + '</span>';
+  toast.style.background = bg;
+  toast.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+}
+
+function selectProPlatform(el) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('.platform-btn-pro').forEach(function (b) { b.classList.remove('active'); });
+  el.classList.add('active');
+}
+function togglePlatformTag(el) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('.style-tag').forEach(function (t) { t.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+/* ───────────── مولد الصور ───────────── */
+var state = { imgBlob: null, imgObjUrl: null, lastPrompt: '', lastSize: '' };
+
+function generateImage() {
+  var promptValue = document.getElementById('img-prompt').value.trim();
+  if (!promptValue) return showToast('الرجاء كتابة وصف الصورة أولًا', 'error');
+
+  var res = document.getElementById('img-output');
+  var tag = document.querySelector('#page-images .style-tag.active');
+  var extraStyle = tag ? tag.innerText.replace(/[^\w\s\u0600-\u06FF]/g, '').trim() : '';
+  var ratio = document.getElementById('img-ratio').value.split('x');
+  var width = ratio[0], height = ratio[1];
+
+  var qualityBoost = 'ultra realistic, professional commercial photography, cinematic lighting, HDR, realistic reflections, premium branding, realistic shadows, product showcase, ultra detailed, photorealistic, luxury advertisement, clean composition';
+  var finalPrompt = promptValue + (extraStyle ? ', ' + extraStyle : '') + ', ' + qualityBoost;
+
+  res.innerHTML = loadingHTML('الذكاء الاصطناعي يبني صورتك...', 'قد يستغرق من 5 إلى 30 ثانية. لو كانت الخدمة مشغولة سنعيد المحاولة تلقائيًا.');
+
+  requestImage(finalPrompt, { width: width, height: height, model: 'flux', tries: 3 }, {
+    onAttempt: function (a, t) {
+      setLoading(res, 'جاري توليد الصورة (محاولة ' + a + ' من ' + t + ')...', 'الخدمة المجانية قد ترفض الطلب أحيانًا، ونعيده تلقائيًا.');
+    },
+    onRetry: function (a, wait, err) {
+      setLoading(res, 'الخدمة مشغولة — إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ثانية...', 'هذا طبيعي في الخدمة المجانية. لا تحتاج لعمل شيء.');
+    }
+  }).then(function (out) {
+    if (state.imgObjUrl) URL.revokeObjectURL(state.imgObjUrl);
+    state.imgBlob = out.blob;
+    state.imgObjUrl = URL.createObjectURL(out.blob);
+    state.lastPrompt = promptValue;
+    state.lastSize = width + 'x' + height;
+    renderImageResult(res, out.blob, state.imgObjUrl, width + '×' + height);
+    showToast('تم توليد الصورة بنجاح!', 'success');
+  }).catch(function (err) {
+    showGenError(res, err, 'image', generateImage);
+  });
+}
+
+function renderImageResult(res, blob, objUrl, dims) {
+  var ext = extFromMime(blob.type);
+  var kb = Math.round(blob.size / 1024);
+  res.innerHTML = '<div style="animation:fadeUp 0.5s;width:100%;display:flex;flex-direction:column;align-items:center">'
+    + '<div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border2);margin-bottom:12px;background:var(--bg3);box-shadow:0 10px 40px rgba(0,0,0,0.5)">'
+    + '<img src="' + objUrl + '" alt="النتيجة" style="width:100%;height:auto;display:block;max-height:500px;object-fit:contain">'
+    + '</div>'
+    + '<div style="width:100%;display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:16px">'
+    + '<span>' + esc(dims) + ' · ' + kb + ' KB</span><span>Flux Pro</span></div>'
+    + '<div style="display:flex;gap:12px;width:100%;flex-wrap:wrap">'
+    + '<button class="btn" style="flex:1;min-width:150px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="downloadCurrentImage()">'
+    + '<i class="ti ti-download" style="font-size:24px;color:var(--gold2)"></i> تحميل (' + ext.toUpperCase() + ')</button>'
+    + '<button class="btn" style="flex:1;min-width:150px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="downloadImageAsPng()">'
+    + '<i class="ti ti-photo" style="font-size:24px;color:var(--purple2)"></i> تحميل PNG</button>'
+    + '</div></div>';
+}
+
+function downloadCurrentImage() {
+  if (!state.imgBlob) return showToast('لا توجد صورة محمّلة', 'error');
+  downloadBlob(state.imgBlob, 'elish-image-' + stamp() + '.' + extFromMime(state.imgBlob.type));
+}
+
+function downloadImageAsPng() {
+  if (!state.imgObjUrl) return showToast('لا توجد صورة محمّلة', 'error');
+  var img = new Image();
+  img.onload = function () {
+    var c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    c.toBlob(function (blob) {
+      if (blob) downloadBlob(blob, 'elish-image-' + stamp() + '.png');
+      else showToast('تعذّر تحويل الصورة إلى PNG', 'error');
+    }, 'image/png');
+  };
+  img.onerror = function () { showToast('تعذّر قراءة الصورة', 'error'); };
+  img.src = state.imgObjUrl;
+}
+
+/* تحميل صورة بعنوان واضح (يُستخدم في الإعلانات) */
+window.downloadImage = function (url, ext, name) {
+  if (!url) return showToast('لا يوجد ملف للتحميل', 'error');
+  fetch(url).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.blob();
+  }).then(function (blob) {
+    downloadBlob(blob, (name || 'elish-image-' + stamp()) + '.' + (ext || extFromMime(blob.type)));
+  }).catch(function () {
+    showToast('تعذّر تحميل الملف، جرّب إعادة التوليد', 'error');
+  });
+};
+
+
+/* ───────────── مولد الفيديو (canvas + MediaRecorder) ───────────── */
+function pickVideoMime() {
+  if (!window.MediaRecorder) return '';
+  var cands = [
+    'video/mp4;codecs=avc1.42E01E',
+    'video/mp4',
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm'
+  ];
+  for (var i = 0; i < cands.length; i++) {
+    try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
+  }
+  return '';
+}
+
+function loadImageEl(src) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = function () { reject(new GenError('badcontent', 'تعذّر قراءة الصورة المولّدة')); };
+    img.src = src;
+  });
+}
+
+function drawMotionFrame(ctx, img, w, h, t, motion) {
+  var scale = 1, tx = 0, ty = 0;
+  if (motion === 'zoom-in') scale = 1 + 0.18 * t;
+  else if (motion === 'zoom-out') scale = 1.18 - 0.18 * t;
+  else if (motion === 'pan') { scale = 1.16; tx = (t - 0.5) * 0.13 * w; }
+  else if (motion === 'orbit') {
+    scale = 1.14;
+    tx = Math.sin(t * Math.PI * 2) * 0.045 * w;
+    ty = Math.cos(t * Math.PI * 2) * 0.03 * h;
+  } else scale = 1.02;
+
+  var ir = img.naturalWidth / img.naturalHeight, cr = w / h;
+  var dw, dh;
+  if (ir > cr) { dh = h; dw = h * ir; } else { dw = w; dh = w / ir; }
+  dw *= scale; dh *= scale;
+
+  ctx.save();
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, w, h);
+  ctx.translate(w / 2 + tx, h / 2 + ty);
+  ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+  ctx.restore();
+
+  // تعتيم أطراف خفيف (vignette) يعطي إحساس الفيديو
+  var g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.72);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.45)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+async function recordVideo(imgObjUrl, opts) {
+  var mime = pickVideoMime();
+  if (!mime) throw new GenError('fatal', 'هذا المتصفح لا يدعم تسجيل الفيديو (MediaRecorder). استخدم Chrome أو Edge.');
+  var canvas = document.createElement('canvas');
+  canvas.width = opts.width || 1280;
+  canvas.height = opts.height || 720;
+  var ctx = canvas.getContext('2d');
+  var img = await loadImageEl(imgObjUrl);
+  if (!canvas.captureStream) throw new GenError('fatal', 'هذا المتصفح لا يدعم تسجيل الفيديو من الصفحة.');
+
+  var stream = canvas.captureStream(30);
+  var rec;
+  try {
+    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+  } catch (e) {
+    throw new GenError('fatal', 'تعذّر بدء التسجيل في هذا المتصفح.');
+  }
+  var chunks = [];
+  rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+  var finished = new Promise(function (resolve) { rec.onstop = function () { resolve(new Blob(chunks, { type: mime })); }; });
+
+  drawMotionFrame(ctx, img, canvas.width, canvas.height, 0, opts.motion);
+  rec.start(250);
+
+  var durationMs = opts.duration * 1000;
+  var start = performance.now();
+  await new Promise(function (resolve) {
+    function frame(now) {
+      var t = Math.min(1, (now - start) / durationMs);
+      drawMotionFrame(ctx, img, canvas.width, canvas.height, t, opts.motion);
+      if (opts.onProgress) opts.onProgress(t);
+      if (t < 1) requestAnimationFrame(frame);
+      else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+
+  await sleep(150);
+  rec.stop();
+  stream.getTracks().forEach(function (tr) { tr.stop(); });
+  var blob = await finished;
+  if (!blob || blob.size < 2000) throw new GenError('badcontent', 'ملف الفيديو خرج فارغًا');
+  return { blob: blob, mime: mime, width: canvas.width, height: canvas.height };
+}
+
+function generateVideo() {
+  var promptValue = document.getElementById('vid-prompt').value.trim();
+  if (!promptValue) return showToast('الرجاء كتابة وصف المشهد', 'error');
+
+  var res = document.getElementById('vid-output');
+  var motion = document.getElementById('vid-motion').value;
+  var duration = parseInt(document.getElementById('vid-duration').value, 10) || 6;
+  var tag = document.querySelector('#page-video .style-tag.active');
+  var extraStyle = tag ? tag.innerText.replace(/[^\w\s\u0600-\u06FF]/g, '').trim() : '';
+  var enhancer = 'cinematic composition, dramatic lighting, shallow depth of field, 8k, photorealistic, masterpiece';
+  var finalPrompt = promptValue + ', ' + enhancer + (extraStyle ? ', ' + extraStyle : '');
+
+  res.innerHTML = loadingHTML('جاري توليد لقطة الفيديو...', 'أولًا نولّد الصورة، ثم نسجّل حركة الكاميرا داخل متصفحك. من 15 إلى 40 ثانية.', 'var(--purple2)');
+
+  requestImage(finalPrompt, { width: 1280, height: 720, model: 'flux', tries: 3 }, {
+    onAttempt: function (a, t) {
+      setLoading(res, 'جاري توليد الصورة (محاولة ' + a + ' من ' + t + ')...', 'لو كانت الخدمة مشغولة نعيد المحاولة تلقائيًا.');
+    },
+    onRetry: function (a, wait) {
+      setLoading(res, 'الخدمة مشغولة — إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ثانية...', '');
+    }
+  }).then(function (out) {
+    var imgUrl = URL.createObjectURL(out.blob);
+    setLoading(res, 'جاري تسجيل الفيديو...', 'لا تغلق الصفحة ولا تنتقل لصفحة أخرى حتى ينتهي التسجيل.');
+    return recordVideo(imgUrl, {
+      motion: motion, duration: duration, width: 1280, height: 720,
+      onProgress: function (t) {
+        setLoading(res, 'جاري تسجيل الفيديو ' + Math.ceil(t * duration) + ' / ' + duration + ' ثانية...', 'التسجيل يتم داخل المتصفح.');
+      }
+    }).then(function (v) {
+      URL.revokeObjectURL(imgUrl);
+      renderVideoResult(res, v, duration, motion);
+      showToast('تم إنشاء الفيديو وتجهيزه للتحميل', 'success');
+    }).catch(function (err) {
+      if (err && err.kind === 'fatal') showVideoFallback(res, err, motion, imgUrl);
+      else { URL.revokeObjectURL(imgUrl); showGenError(res, err, 'video', generateVideo); }
+    });
+  }).catch(function (err) {
+    showGenError(res, err, 'video', generateVideo);
+  });
+}
+
+function motionLabel(m) {
+  return m === 'zoom-in' ? 'تقريب بطيء'
+    : m === 'zoom-out' ? 'إبعاد'
+    : m === 'pan' ? 'حركة أفقية'
+    : m === 'orbit' ? 'دوران خفيف'
+    : 'لقطة ثابتة';
+}
+
+function renderVideoResult(res, v, duration, motion) {
+  var ext = v.mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+  var objUrl = URL.createObjectURL(v.blob);
+  window.__vidBlob = v.blob;
+  window.__vidExt = ext;
+  res.innerHTML = '<div style="animation:fadeUp 0.5s;width:100%">'
+    + '<div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border2);background:#000;margin-bottom:12px;box-shadow:0 10px 40px rgba(107,70,193,0.3)">'
+    + '<video controls playsinline src="' + objUrl + '" style="width:100%;height:auto;display:block"></video></div>'
+    + '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:16px">'
+    + '<span>' + v.width + '×' + v.height + ' · ' + duration + ' ثانية · ' + ext.toUpperCase() + '</span>'
+    + '<span>' + esc(motionLabel(motion)) + '</span></div>'
+    + '<div style="display:flex;gap:12px;flex-wrap:wrap">'
+    + '<button class="btn" style="flex:1;min-width:170px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="downloadCurrentVideo()">'
+    + '<i class="ti ti-download" style="font-size:24px;color:var(--purple2)"></i> تحميل الفيديو (' + ext.toUpperCase() + ')</button>'
+    + '<button class="btn" style="flex:1;min-width:140px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="generateVideo()">'
+    + '<i class="ti ti-refresh" style="font-size:24px;color:var(--teal2)"></i> مقطع جديد</button>'
+    + '</div></div>';
+}
+
+function downloadCurrentVideo() {
+  if (!window.__vidBlob) return showToast('لا يوجد فيديو جاهز', 'error');
+  downloadBlob(window.__vidBlob, 'elish-video-' + stamp() + '.' + (window.__vidExt || 'webm'));
+}
+
+/* لو المتصفح لا يدعم التسجيل: نعرض الصورة المولّدة كمعاينة صادقة + تحميل صورة، بدون تسميتها فيديو */
+function showVideoFallback(res, err, motion, imgUrl) {
+  res.innerHTML = '<div style="width:100%">'
+    + '<div class="gen-error" style="margin-bottom:20px">'
+    + '<div class="gen-error-icon"><i class="ti ti-alert-triangle"></i></div>'
+    + '<div class="gen-error-title">متصفحك لا يدعم تصدير الفيديو</div>'
+    + '<div class="gen-error-body">' + esc(err.message || '') + '</div>'
+    + '<div class="gen-error-hint"><i class="ti ti-bulb"></i><span>افتح المنصة في Chrome أو Edge على الكمبيوتر لتسجيل وتنزيل الفيديو. هنا معاينة الصورة فقط.</span></div>'
+    + '</div>'
+    + '<div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border2);background:#000;margin-bottom:16px">'
+    + '<img src="' + imgUrl + '" style="width:100%;height:auto;display:block">'
+    + '<div style="padding:10px 14px;font-size:12px;color:var(--t3)">معاينة ثابتة (صورة) — ليست فيديو</div></div>'
+    + '<button class="btn btn-outline btn-full" style="padding:14px" onclick="downloadImageFallback()"><i class="ti ti-download" style="font-size:22px;color:var(--gold2)"></i> تحميل الصورة</button>'
+    + '</div>';
+  window.__fallbackImg = imgUrl;
+}
+
+function downloadImageFallback() {
+  if (!window.__fallbackImg) return showToast('لا توجد صورة للتحميل', 'error');
+  fetch(window.__fallbackImg).then(function (r) { return r.blob(); }).then(function (b) {
+    downloadBlob(b, 'elish-image-' + stamp() + '.' + extFromMime(b.type));
+  }).catch(function () { showToast('تعذّر التحميل', 'error'); });
+}
+
+
+/* ───────────── مولد الصوت (speechSynthesis) ───────────── */
+var voiceState = { playing: false, paused: false, chunks: [], index: 0, offset: 0, text: '', rate: 1, startedAt: 0, ticker: null };
+
+function speechSupported() {
+  return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+}
+function ensureVoices() {
+  var sel = document.getElementById('voice-voice');
+  if (!sel || !speechSupported()) return;
+  if ((speechSynthesis.getVoices() || []).length && sel.options.length <= 1) loadVoices();
+}
+function arabicVoices() {
+  if (!speechSupported()) return [];
+  return (speechSynthesis.getVoices() || []).filter(function (v) { return /^ar(\b|-|_)/i.test(v.lang); });
+}
+
+function loadVoices() {
+  var sel = document.getElementById('voice-voice');
+  if (!sel) return;
+  if (!speechSupported()) {
+    sel.innerHTML = '<option value="">المتصفح لا يدعم القراءة الصوتية</option>';
+    return;
+  }
+  var all = speechSynthesis.getVoices() || [];
+  var ar = arabicVoices();
+  var prev = sel.value;
+  sel.innerHTML = '';
+
+  if (ar.length) {
+    ar.sort(function (a, b) {
+      function score(v) {
+        if (/^ar[-_]EG/i.test(v.lang)) return 0;
+        if (/^ar[-_]SA/i.test(v.lang)) return 1;
+        return 2;
+      }
+      return score(a) - score(b);
+    });
+    ar.forEach(function (v) {
+      var op = document.createElement('option');
+      op.value = v.name;
+      op.textContent = v.name + ' — ' + v.lang + (v.localService ? '' : ' (سحابي)');
+      sel.appendChild(op);
+    });
+  } else {
+    var op0 = document.createElement('option');
+    op0.value = '__default__';
+    op0.textContent = all.length ? 'لا يوجد صوت عربي — استخدام الصوت الافتراضي' : 'لم تُحمَّل الأصوات بعد — اضغط تحديث';
+    sel.appendChild(op0);
+    all.slice(0, 15).forEach(function (v) {
+      var op = document.createElement('option');
+      op.value = v.name;
+      op.textContent = v.name + ' (' + v.lang + ') — غير عربي';
+      sel.appendChild(op);
+    });
+  }
+  if (prev) {
+    var found = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
+    if (found) sel.value = prev;
+  }
+  updateVoiceHint();
+}
+
+function updateVoiceHint() {
+  var h = document.getElementById('voice-hint');
+  if (!h) return;
+  if (!speechSupported()) {
+    h.textContent = 'هذا المتصفح لا يدعم القراءة الصوتية. استخدم Chrome أو Edge أو Safari.';
+    h.className = 'form-hint bad';
+    return;
+  }
+  var ar = arabicVoices().length;
+  if (!ar) {
+    h.textContent = 'لا يوجد صوت عربي مثبّت على هذا الجهاز. أضف صوتًا عربيًا من إعدادات النظام (Windows: Settings ← Time & Language ← Speech)، أو جرّب بالصوت الافتراضي.';
+    h.className = 'form-hint bad';
+  } else {
+    h.textContent = 'عدد الأصوات العربية المتاحة على جهازك: ' + ar + '. الصوت يعمل من المتصفح مباشرة.';
+    h.className = 'form-hint';
+  }
+}
+
+function chunkText(text, max) {
+  max = max || 180;
+  var flat = text.replace(/\s+/g, ' ').trim();
+  var sentences = flat.match(/[^\.\!\?؟\n]+[\.\!\?؟\n]*/g) || [flat];
+  var out = [], cur = '';
+  sentences.forEach(function (s) {
+    s = s.trim();
+    if (!s) return;
+    while (s.length > max) {
+      if (cur) { out.push(cur); cur = ''; }
+      out.push(s.slice(0, max));
+      s = s.slice(max);
+    }
+    if (!s) return;
+    if ((cur + ' ' + s).trim().length > max) { if (cur) out.push(cur); cur = s; }
+    else cur = cur ? cur + ' ' + s : s;
+  });
+  if (cur) out.push(cur);
+  return out.length ? out : [flat];
+}
+
+function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function stopSpeaking() {
+  if (!speechSupported()) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  voiceState.playing = false;
+  voiceState.paused = false;
+  if (voiceState.ticker) { clearInterval(voiceState.ticker); voiceState.ticker = null; }
+}
+
+function setPlayIcon(playing) {
+  var icon = document.getElementById('play-icon');
+  if (!icon) return;
+  icon.classList.remove('ti-player-play', 'ti-player-pause');
+  icon.classList.add(playing ? 'ti-player-pause' : 'ti-player-play');
+}
+
+function generateVoice() {
+  var text = document.getElementById('voice-text').value.trim();
+  if (!text) return showToast('يرجى كتابة النص الذي تود تحويله', 'error');
+  var res = document.getElementById('voice-output');
+
+  if (!speechSupported()) {
+    showGenError(res, new GenError('fatal', 'المتصفح لا يدعم القراءة الصوتية'), 'audio', null);
+    return;
+  }
+  stopSpeaking();
+  ensureVoices();
+
+  var rate = parseFloat(document.getElementById('voice-speed').value) || 1;
+  var sel = document.getElementById('voice-voice');
+  var wanted = sel ? sel.value : '';
+  var all = speechSynthesis.getVoices() || [];
+  var voice = null;
+  for (var i = 0; i < all.length; i++) { if (all[i].name === wanted) { voice = all[i]; break; } }
+  var arCount = arabicVoices().length;
+
+  var words = text.split(/\s+/).length;
+  var est = Math.max(3, Math.round(words / (2.4 * rate))); // تقدير تقريبي بالثواني
+
+  res.innerHTML = '<div style="animation:fadeUp 0.5s">'
+    + (arCount ? '' : '<div class="gen-warn"><i class="ti ti-alert-triangle"></i><span>لا يوجد صوت عربي مثبّت على هذا الجهاز. سيُقرأ النص بالصوت الافتراضي وقد تكون النطق غير سليم.</span></div>')
+    + '<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:24px;margin-bottom:16px;display:flex;align-items:center;gap:20px;box-shadow:0 10px 30px rgba(0,0,0,0.3)">'
+    + '<button class="btn" id="play-voice-btn" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 10px 20px rgba(13,148,136,0.3);color:#000;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0" onclick="toggleSpeak()">'
+    + '<i class="ti ti-player-play" id="play-icon" style="font-size:36px;margin-left:6px"></i></button>'
+    + '<div style="flex:1">'
+    + '<div style="background:var(--bg4);height:12px;border-radius:6px;overflow:hidden;position:relative">'
+    + '<div id="voice-progress" style="position:absolute;left:0;top:0;height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:6px;transition:width 0.25s"></div></div>'
+    + '<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--t3);margin-top:10px">'
+    + '<span id="voice-time-current" dir="ltr">0:00</span>'
+    + '<span style="font-weight:600;color:var(--t2);font-size:12px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(voice ? voice.name : 'الصوت الافتراضي') + ' · ×' + rate + '</span>'
+    + '<span id="voice-time-total" dir="ltr">≈ ' + fmtTime(est) + '</span>'
+    + '</div></div></div>'
+    + '<div style="display:flex;gap:12px;flex-wrap:wrap">'
+    + '<button class="btn" style="flex:1;min-width:140px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="toggleSpeak()">'
+    + '<i class="ti ti-player-pause" style="font-size:24px;color:var(--teal2)"></i> تشغيل / إيقاف مؤقت</button>'
+    + '<button class="btn" style="flex:1;min-width:120px;background:var(--bg5);border:1px solid var(--border3);color:var(--t1);padding:14px;border-radius:12px" onclick="stopSpeaking(); resetVoiceUI()">'
+    + '<i class="ti ti-player-stop" style="font-size:24px;color:var(--rose2)"></i> إيقاف</button>'
+    + '</div>'
+    + '<div class="form-hint" style="margin-top:14px">الصوت يُقرأ من متصفحك مباشرة ولا يُحفظ كملف MP3 — لحفظه سجّل الصوت من النظام (تسجيل الشاشة/الصوت) أثناء التشغيل.</div>'
+    + '</div>';
+
+  voiceState.text = text;
+  voiceState.chunks = chunkText(text, 180);
+  voiceState.index = 0;
+  voiceState.offset = 0;
+  voiceState.rate = rate;
+  voiceState.voice = voice;
+  voiceState.est = est;
+  voiceState.startedAt = Date.now();
+  speakChunk();
+}
+
+function speakChunk() {
+  if (voiceState.index >= voiceState.chunks.length) {
+    finishVoice();
+    return;
+  }
+  var chunk = voiceState.chunks[voiceState.index];
+  var u = new SpeechSynthesisUtterance(chunk);
+  if (voiceState.voice) { u.voice = voiceState.voice; u.lang = voiceState.voice.lang; }
+  else u.lang = 'ar-EG';
+  u.rate = voiceState.rate;
+  u.pitch = 1;
+  u.volume = 1;
+
+  var chunkStart = voiceState.offset;
+  u.onboundary = function (e) {
+    var pct = Math.min(99, ((chunkStart + (e.charIndex || 0)) / voiceState.text.length) * 100);
+    var bar = document.getElementById('voice-progress');
+    if (bar) bar.style.width = pct + '%';
+    var cur = document.getElementById('voice-time-current');
+    if (cur) cur.textContent = fmtTime((Date.now() - voiceState.startedAt) / 1000);
+  };
+  u.onend = function () {
+    voiceState.offset = chunkStart + chunk.length + 1;
+    voiceState.index++;
+    if (voiceState.playing) speakChunk();
+  };
+  u.onerror = function (e) {
+    if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+    voiceState.playing = false;
+    setPlayIcon(false);
+    var res = document.getElementById('voice-output');
+    var err = new GenError('fatal', 'تعذّر تشغيل الصوت (' + (e && e.error ? e.error : 'خطأ') + ')');
+    showGenError(res, err, 'audio', generateVoice);
+  };
+
+  voiceState.playing = true;
+  voiceState.paused = false;
+  setPlayIcon(true);
+  try { speechSynthesis.speak(u); } catch (e) {
+    var res = document.getElementById('voice-output');
+    showGenError(res, new GenError('fatal', 'تعذّر تشغيل الصوت في هذا المتصفح'), 'audio', generateVoice);
+  }
+
+  if (voiceState.ticker) clearInterval(voiceState.ticker);
+  voiceState.ticker = setInterval(function () {
+    if (!voiceState.playing) return;
+    var cur = document.getElementById('voice-time-current');
+    if (cur) cur.textContent = fmtTime((Date.now() - voiceState.startedAt) / 1000);
+  }, 500);
+}
+
+function finishVoice() {
+  voiceState.playing = false;
+  if (voiceState.ticker) { clearInterval(voiceState.ticker); voiceState.ticker = null; }
+  setPlayIcon(false);
+  var bar = document.getElementById('voice-progress');
+  if (bar) bar.style.width = '100%';
+  var cur = document.getElementById('voice-time-current');
+  if (cur) cur.textContent = fmtTime((Date.now() - voiceState.startedAt) / 1000);
+  showToast('انتهى تشغيل التعليق الصوتي', 'info');
+}
+
+function toggleSpeak() {
+  if (!speechSupported()) return;
+  if (voiceState.paused) {
+    speechSynthesis.resume();
+    voiceState.paused = false;
+    voiceState.playing = true;
+    setPlayIcon(true);
+    return;
+  }
+  if (voiceState.playing) {
+    speechSynthesis.pause();
+    voiceState.paused = true;
+    voiceState.playing = false;
+    setPlayIcon(false);
+    return;
+  }
+  // لم يُشغَّل بعد أو انتهى: نبدأ من جديد
+  if (!voiceState.chunks.length || voiceState.index >= voiceState.chunks.length) {
+    generateVoice();
+    return;
+  }
+  voiceState.startedAt = Date.now();
+  voiceState.playing = true;
+  setPlayIcon(true);
+  if (!speechSynthesis.speaking && !speechSynthesis.pending) speakChunk();
+  else speechSynthesis.resume();
+}
+
+function resetVoiceUI() {
+  var bar = document.getElementById('voice-progress');
+  if (bar) bar.style.width = '0%';
+  var cur = document.getElementById('voice-time-current');
+  if (cur) cur.textContent = '0:00';
+  setPlayIcon(false);
+  voiceState.index = 0;
+  voiceState.offset = 0;
+  voiceState.playing = false;
+  voiceState.paused = false;
+}
+
+
+/* ───────────── مهندس البرومبت ───────────── */
+function generatePromptCode() {
+  var idea = document.getElementById('prompt-idea').value.trim();
+  if (!idea) return showToast('يرجى وصف الصورة المطلوبة', 'error');
+  var res = document.getElementById('prompt-output');
+  var tag = document.querySelector('#page-prompt .style-tag.active');
+  var extraStyle = tag ? tag.innerText.replace(/[^\w\s]/g, '').trim() : 'Cinematic';
+
+  res.innerHTML = loadingHTML('المهندس يصيغ لك البرومبت...', 'قد يستغرق بضع ثوانٍ. نعيد المحاولة تلقائيًا لو كانت الخدمة مشغولة.', 'var(--gold2)');
+
+  var systemPrompt = 'You are an expert Midjourney and Flux prompt engineer. The user will give you an idea in Arabic. You must translate it and expand it into a highly detailed, professional English prompt. Add details about lighting, camera, quality, and the style "' + extraStyle + '". Output ONLY the prompt text, nothing else.';
+
+  requestText(idea, systemPrompt, {
+    onAttempt: function (a, t) { setLoading(res, 'صياغة البرومبت (محاولة ' + a + ' من ' + t + ')...', ''); },
+    onRetry: function (a, wait) { setLoading(res, 'الخدمة مشغولة — إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ثانية...', ''); }
+  }).then(function (generatedPrompt) {
+    res.innerHTML = '<div style="animation:fadeUp 0.5s">'
+      + '<div id="final-generated-prompt" style="background:#0a0a0f;border:1px solid #1f1f30;border-radius:12px;padding:30px;font-family:monospace;font-size:15px;color:#a5b4fc;line-height:2;direction:ltr;text-align:left;position:relative;margin-bottom:20px;white-space:pre-wrap;word-break:break-word"></div>'
+      + '<div style="display:flex;gap:16px">'
+      + '<button class="btn btn-full" style="background:linear-gradient(135deg,var(--gold),var(--purple));color:#fff;font-size:16px;padding:16px;border-radius:12px" onclick="copyPromptText()">'
+      + '<i class="ti ti-copy" style="font-size:24px"></i> نسخ البرومبت</button>'
+      + '<button class="btn btn-outline" style="padding:16px;width:72px;border-radius:12px" onclick="usePromptForImage()">'
+      + '<i class="ti ti-photo" style="font-size:28px;color:var(--gold2)"></i></button>'
+      + '</div></div>';
+    var box = document.getElementById('final-generated-prompt');
+    if (box) box.textContent = generatedPrompt;
+    window.__lastPromptText = generatedPrompt;
+
+    window.copyPromptText = function () {
+      copyText(generatedPrompt);
+    };
+    showToast('البرومبت الاحترافي جاهز!', 'success');
+  }).catch(function (err) {
+    showGenError(res, err, 'text', generatePromptCode);
+  });
+}
+
+function usePromptForImage() {
+  var p = window.__lastPromptText || '';
+  showPage('images');
+  var box = document.getElementById('img-prompt');
+  if (box) box.value = p;
+  showToast('تم نقل البرومبت إلى مولد الصور', 'info');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showToast('تم النسخ بنجاح', 'success');
+    }).catch(function () { fallbackCopy(text); });
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('تم النسخ بنجاح', 'success'); }
+  catch (e) { showToast('تعذّر النسخ، حدّد النص وانسخه يدويًا', 'error'); }
+  document.body.removeChild(ta);
+}
+
+/* ───────────── الإعلانات الذكية ───────────── */
+function generatePremiumAd() {
+  var prod = document.getElementById('ad-product').value.trim();
+  if (!prod) return showToast('يرجى إدخال اسم المنتج أو الخدمة', 'error');
+  var audience = document.getElementById('ad-audience').value.trim();
+  var platformEl = document.querySelector('#page-ads .platform-btn-pro.active');
+  var platform = platformEl ? platformEl.getAttribute('data-platform') : 'tiktok';
+  var activeStyle = document.getElementById('ad-visual-style').value || 'Luxury Ad';
+  var res = document.getElementById('ad-results');
+
+  res.innerHTML = loadingHTML('الذكاء الاصطناعي يرسم ملامح الحملة...', 'نكتب السكربت ثم نولّد صور المشاهد الثلاثة. قد يستغرق دقيقة.', 'var(--rose2)');
+
+  var prompt = 'Write a short, powerful, and highly engaging 15-30 second commercial ad script in Arabic for a product/service named: "' + prod + '"'
+    + (audience ? ', targeting: ' + audience : '')
+    + ', for ' + platform + '. Include an attractive hook, visual directions for each scene, and a strong call to action (CTA).';
+
+  requestText(prompt, null, {
+    onAttempt: function (a, t) { setLoading(res, 'كتابة السكربت (محاولة ' + a + ' من ' + t + ')...', ''); },
+    onRetry: function (a, wait) { setLoading(res, 'الخدمة مشغولة — إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ثانية...', ''); }
+  }).then(function (generatedAd) {
+    renderAdShell(res, generatedAd, prod, activeStyle);
+    showToast('تم بناء الحملة الإعلانية بنجاح', 'success');
+    return generateAdScenes(res, prod, activeStyle);
+  }).catch(function (err) {
+    showGenError(res, err, 'text', generatePremiumAd);
+  });
+}
+
+function renderAdShell(res, generatedAd, prod, style) {
+  var sceneTitles = ['المشهد الأول (Hook)', 'المشهد الثاني (Body)', 'المشهد الثالث (CTA)'];
+  var sceneCam = ['Close-up, Slow Zoom In', 'Pan Right, Product Focus', 'Static Wide, Text Space'];
+  var sceneLight = ['دراماتيكية خافتة', 'إضاءة استوديو لامعة', 'تباين عالي'];
+
+  var cards = '';
+  for (var i = 0; i < 3; i++) {
+    cards += '<div style="background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;overflow:hidden">'
+      + '<div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg3)" id="scene-box-' + i + '">'
+      + '<div class="gen-scene-load"><i class="ti ti-loader gen-spin" style="font-size:24px;color:var(--t3)"></i><span>جاري توليد المشهد...</span></div>'
+      + '<div style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;font-weight:bold">' + sceneTitles[i] + '</div>'
+      + '</div>'
+      + '<div style="padding:16px">'
+      + '<div style="font-size:12px;color:var(--gold2);margin-bottom:8px"><i class="ti ti-video"></i> <b>حركة الكاميرا:</b> ' + sceneCam[i] + '</div>'
+      + '<div style="font-size:12px;color:var(--t2);margin-bottom:12px"><i class="ti ti-bulb"></i> <b>الإضاءة:</b> ' + sceneLight[i] + '</div>'
+      + '<div id="scene-btn-' + i + '"></div>'
+      + '</div></div>';
+  }
+
+  res.innerHTML = '<div style="animation:fadeUp 0.5s">'
+    + '<div class="premium-card" style="margin-bottom:24px">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">'
+    + '<h3 style="font-size:18px;color:var(--rose2);display:flex;align-items:center;gap:8px"><i class="ti ti-microphone"></i> السكربت الإعلاني للتعليق الصوتي</h3>'
+    + '<span style="font-size:11px;background:var(--bg4);padding:4px 8px;border-radius:6px;color:var(--t2)">AI Generated</span></div>'
+    + '<div id="final-ad-text" style="background:rgba(0,0,0,0.3);padding:20px;border-radius:12px;border-right:4px solid var(--purple2);font-size:15px;line-height:2;color:var(--t1);white-space:pre-wrap;word-break:break-word"></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">'
+    + '<button class="btn btn-outline" style="flex:1" onclick="copyText(document.getElementById(\'final-ad-text\').innerText)"><i class="ti ti-copy" style="font-size:20px"></i> نسخ السكربت</button>'
+    + '<button class="btn btn-purple" style="flex:2" onclick="sendAdToVoice()"><i class="ti ti-headphones" style="font-size:20px"></i> تحويل إلى صوت في Voice Studio</button>'
+    + '</div></div>'
+    + '<div class="premium-card">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">'
+    + '<h3 style="font-size:18px;color:var(--rose2);display:flex;align-items:center;gap:8px"><i class="ti ti-layout-board"></i> لوحة القصة السينمائية (Storyboard)</h3></div>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">' + cards + '</div>'
+    + '<div class="form-hint" style="margin-top:16px">صور المشاهد تُولَّد بواسطة Flux Pro. لو تعذّر مشهد واحد يمكنك إعادة توليده وحده.</div>'
+    + '</div></div>';
+
+  var adBox = document.getElementById('final-ad-text');
+  if (adBox) adBox.textContent = generatedAd;
+}
+
+function sendAdToVoice() {
+  var src = document.getElementById('final-ad-text');
+  showPage('voice');
+  var t = document.getElementById('voice-text');
+  if (t && src) t.value = src.innerText;
+  showToast('تم نقل السكربت إلى مولد الصوت', 'info');
+}
+
+var adScenePrompts = ['scene 1 hook shot, dramatic close-up', 'scene 2 product showcase glowing, studio light', 'scene 3 dynamic wide shot with space for call to action'];
+
+async function generateAdScenes(res, prod, style) {
+  var base = 'ultra realistic, cinematic lighting, luxury commercial photography, HDR, premium branding, realistic reflections, realistic shadows, depth of field, photorealistic, commercial advertisement, masterpiece';
+  for (var i = 0; i < 3; i++) {
+    var prompt = prod + ', ' + adScenePrompts[i] + ', ' + style + ', ' + base;
+    try {
+      var out = await requestImage(prompt, { width: 1024, height: 576, model: 'flux', tries: 3 }, {
+        onRetry: function (a, wait) {
+          var box = document.getElementById('scene-box-' + i);
+          var lbl = box ? box.querySelector('.gen-scene-load span') : null;
+          if (lbl) lbl.textContent = 'الخدمة مشغولة، إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ث...';
+        }
+      });
+      var url = URL.createObjectURL(out.blob);
+      renderAdScene(i, url, out.blob);
+    } catch (err) {
+      renderAdSceneError(i, prod, style, err);
+    }
+  }
+  return true;
+}
+
+function renderAdScene(i, url, blob) {
+  var box = document.getElementById('scene-box-' + i);
+  if (box) {
+    var label = box.querySelector('div[style*="position:absolute;top:10px"]');
+    box.innerHTML = '<img src="' + url + '" style="width:100%;height:100%;object-fit:cover;display:block">';
+    if (label) box.appendChild(label);
+  }
+  var btn = document.getElementById('scene-btn-' + i);
+  if (btn) {
+    btn.innerHTML = '<button class="btn btn-full btn-outline" style="padding:8px" onclick="downloadScene(' + i + ')"><i class="ti ti-download"></i> تحميل HD</button>';
+  }
+  window.__adScenes = window.__adScenes || {};
+  window.__adScenes[i] = { url: url, blob: blob };
+}
+
+function downloadScene(i) {
+  var s = window.__adScenes && window.__adScenes[i];
+  if (!s) return showToast('لا توجد صورة لهذا المشهد', 'error');
+  downloadBlob(s.blob, 'elish-scene-' + (i + 1) + '-' + stamp() + '.' + extFromMime(s.blob.type));
+}
+
+function renderAdSceneError(i, prod, style, err) {
+  var box = document.getElementById('scene-box-' + i);
+  if (box) {
+    box.innerHTML = '<div class="gen-scene-load" style="padding:16px;text-align:center">'
+      + '<i class="ti ti-alert-triangle" style="font-size:22px;color:var(--rose2)"></i>'
+      + '<span style="font-size:12px">تعذّر توليد هذا المشهد</span></div>';
+  }
+  var btn = document.getElementById('scene-btn-' + i);
+  if (btn) {
+    btn.innerHTML = '<button class="btn btn-full btn-outline" style="padding:8px" onclick="retryAdScene(' + i + ')"><i class="ti ti-refresh"></i> إعادة توليد المشهد</button>';
+  }
+  window.__adSceneCtx = { prod: prod, style: style };
+}
+
+function retryAdScene(i) {
+  var ctx = window.__adSceneCtx || {};
+  var base = 'ultra realistic, cinematic lighting, luxury commercial photography, HDR, premium branding, realistic reflections, realistic shadows, depth of field, photorealistic, commercial advertisement, masterpiece';
+  var prompt = (ctx.prod || 'product') + ', ' + adScenePrompts[i] + ', ' + (ctx.style || 'Luxury Ad') + ', ' + base;
+  var box = document.getElementById('scene-box-' + i);
+  if (box) box.innerHTML = '<div class="gen-scene-load"><i class="ti ti-loader gen-spin" style="font-size:24px;color:var(--t3)"></i><span>جاري التوليد...</span></div>';
+  requestImage(prompt, { width: 1024, height: 576, model: 'flux', tries: 3 }).then(function (out) {
+    renderAdScene(i, URL.createObjectURL(out.blob), out.blob);
+  }).catch(function (err) {
+    renderAdSceneError(i, ctx.prod, ctx.style, err);
+  });
+}
+
+/* ───────────── سوشيال ميديا ───────────── */
+function generateSocialContent() {
+  var topic = document.getElementById('social-topic').value.trim();
+  if (!topic) return showToast('يرجى إدخال فكرة المنشور أولًا', 'error');
+  var res = document.getElementById('social-output');
+  var platformEl = document.querySelector('#page-social .platform-btn-pro.active');
+  var platform = platformEl ? platformEl.getAttribute('data-platform') : 'instagram';
+  var isVideo = platform === 'tiktok' || platform === 'youtube';
+
+  res.innerHTML = loadingHTML('الذكاء الاصطناعي يبتكر المحتوى...', 'قد يستغرق بضع ثوانٍ. نعيد المحاولة تلقائيًا لو كانت الخدمة مشغولة.', 'var(--purple2)');
+
+  var aiPrompt = isVideo
+    ? 'Write a viral short-video script (Reel/TikTok/Short) in Arabic about: "' + topic + '". Include a strong hook in the first 3 seconds, body content, and a strong CTA. Add viral hashtags. Format with clear headings for Hook, Body, and CTA.'
+    : 'Write a high-quality, engaging social media post in Arabic for ' + platform + ' about this topic/idea: "' + topic + '". Make it structured with professional emojis, bullet points if needed, a strong hook, and at least 5 relevant hashtags at the end. Format it clearly.';
+
+  requestText(aiPrompt, null, {
+    onAttempt: function (a, t) { setLoading(res, 'كتابة المحتوى (محاولة ' + a + ' من ' + t + ')...', ''); },
+    onRetry: function (a, wait) { setLoading(res, 'الخدمة مشغولة — إعادة المحاولة بعد ' + Math.ceil(wait / 1000) + ' ثانية...', ''); }
+  }).then(function (generatedSocial) {
+    res.innerHTML = '<div style="animation:fadeUp 0.5s">'
+      + '<div class="premium-card" style="padding:24px">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:1px solid var(--border2);padding-bottom:16px">'
+      + '<h4 style="color:var(--t1);font-size:16px;display:flex;align-items:center;gap:8px">'
+      + '<i class="ti ' + (isVideo ? 'ti-video' : 'ti-news') + '" style="color:var(--purple2);font-size:24px"></i> محتوى مصمم لـ ' + esc(platform.toUpperCase()) + '</h4>'
+      + '<span style="font-size:11px;background:rgba(107,70,193,0.2);color:var(--purple3);padding:4px 8px;border-radius:6px">High Engagement</span></div>'
+      + '<div id="final-social-text" style="background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;padding:24px;font-size:15px;line-height:2.2;color:var(--t1);margin-bottom:20px;white-space:pre-wrap;box-shadow:inset 0 2px 10px rgba(0,0,0,0.5);word-break:break-word"></div>'
+      + '<div style="display:flex;gap:16px">'
+      + '<button class="btn btn-purple" style="flex:1" onclick="copyText(document.getElementById(\'final-social-text\').innerText)">'
+      + '<i class="ti ti-copy" style="font-size:20px"></i> نسخ المحتوى</button>'
+      + '<button class="btn btn-outline" style="padding:16px;border-radius:10px" onclick="copyText(document.getElementById(\'final-social-text\').innerText)">'
+      + '<i class="ti ti-file-export" style="font-size:20px;color:var(--teal2)"></i></button>'
+      + '</div></div></div>';
+    var box = document.getElementById('final-social-text');
+    if (box) box.textContent = generatedSocial;
+    showToast('المنشور جاهز!', 'success');
+  }).catch(function (err) {
+    showGenError(res, err, 'text', generateSocialContent);
+  });
+}
+
+/* ───────────── التهيئة ───────────── */
+(function init() {
+  renderCfgState();
+  if (speechSupported()) {
+    loadVoices();
+    try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+    // بعض المتصفحات تحمّل الأصوات متأخرًا
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries++;
+      if ((speechSynthesis.getVoices() || []).length || tries > 12) {
+        clearInterval(poll);
+        loadVoices();
+        updateVoiceHint();
+      }
+    }, 700);
+  }
+  var modal = document.getElementById('settings-modal');
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeSettings(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSettings();
+  });
+})();
+
+</script>
+</body>
+</html>
